@@ -134,3 +134,15 @@ export default jss.createRules({
 ~~~
 
 This will be converted to namespaced css and be put into a style tag along with the other css. You don't have to worry about naming at all. jss.createRules returns an object being the keys the ones you've defined for your styles and the values the namespaced class string. So in your component render you can use it like this:
+
+~~~javascript
+render () {
+  return (
+    <Element htmlTag='div' info={this.props} settings={settings} className={classes.holder}>
+      <div className={classes.text}>My element</div>
+    </Element>
+  );
+}
+~~~
+
+Easy :smile: 
