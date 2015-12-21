@@ -24,16 +24,16 @@ As said above you have a strict list of option types and some accept extra props
 Option type   | Description       | Output        | Extra props   | Unlocks 
 ------------- | ----------------- | ------------- | ------------- | -------------
 String        | text input        | String        | none          | -
-Number        | number input      | Number        | none          | -
-Pixels        | number input      | Number        | none          | -
-Percentage    | number input      | Number        | none          | -
+Number        | number input      | Number        | *(1)          | -
+Pixels        | number input      | Number        | *(1)          | -
+Percentage    | number input      | Number        | *(1)          | -
 Padding       | padding input     | String        | none          | -
 Margin        | margin input      | String        | none          | -
 Boolean       | checkbox          | Boolean       | none          | -
-Color         | color input       | Object        | none          | -
+Color         | color input       | Object        | *(2)          | -
 Image         | image picker      | String (id)   | none          | -
 Audio         | audio picker      | String (id)   | none          | -
-Select        | combobox          | String        | none          | -
+Select        | combobox          | String        | *(3)          | -
 MenuPicker    | menu id picker    | String (id)   | none          | -
 SchemaPicker  | schema id picker  | String (id)   | none          | -
 PagePicker    | page id picker    | String (id)   | none          | -
@@ -47,3 +47,16 @@ Section       | section options   | none          | none          | -
 Filters       | filters picker    | Array         | none          | -
 Sorts         | sorts picker      | Array         | none          | -
 
+
+* \***(1)**
+  * **min** (Number or false optional) - Minimum number allowed. False means to not limit. Default: 0
+  * **max** (Number or false optional) - Maximum number allowed. False means to not limit. Default: false
+  * **label** (String optional) - usually one character or two that illustrates the measurement unit. Example: 'cm'
+  * **arrows** (Boolean optional) - whether to include the up and down arrows. Default: true
+
+* \***(2)**
+  * **gradients** (Boolean optional) - Set to true if you want to allow creation of gradients. Default: false
+
+* \***(3)**
+  * **values** (Array required) - Array of options values you want to have on the combobox
+  * **labels** (Array optional) - Array of options labels you want to have on the combobox, if not defined, values are used as labels instead. If defined values and labels array length should be the same
