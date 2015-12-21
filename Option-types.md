@@ -31,19 +31,19 @@ Padding       | padding input     | String        | none          | -
 Margin        | margin input      | String        | none          | -
 Boolean       | checkbox          | Boolean       | none          | -
 Color         | color input       | Object        | *(2)          | -
-Image         | image picker      | String (id)   | none          | -
-Audio         | audio picker      | String (id)   | none          | -
-Select        | combobox          | String        | *(3)          | -
-MenuPicker    | menu id picker    | String (id)   | none          | -
-SchemaPicker  | schema id picker  | String (id)   | none          | -
-PagePicker    | page id picker    | String (id)   | none          | -
+Image         | image picker      | String (id)   | none          | *(a)
+Audio         | audio picker      | String (id)   | none          | *(a)
+Select        | combobox          | String        | *(3)          | *(b)
+MenuPicker    | menu id picker    | String (id)   | none          | *(a)
+SchemaPicker  | schema id picker  | String (id)   | none          | *(a)
+PagePicker    | page id picker    | String (id)   | none          | *(a)
 Font          | font picker       | Object        | none          | -
 Icon          | icon picker       | Object        | none          | -
 Corners       | round corners     | String        | none          | -
 Border        | border picker     | Object        | none          | -
 LineStyle     | line style picker | String        | none          | -
-Optional      | optional checkbox | Boolean       | none          | -
-Section       | section options   | none          | none          | -
+Optional      | optional checkbox | Boolean       | none          | *(a)
+Section       | section options   | none          | none          | *(a)
 Filters       | filters picker    | Array         | none          | -
 Sorts         | sorts picker      | Array         | none          | -
 
@@ -53,10 +53,45 @@ Sorts         | sorts picker      | Array         | none          | -
   * **max** (Number or false optional) - Maximum number allowed. False means to not limit. Default: false
   * **label** (String optional) - usually one character or two that illustrates the measurement unit. Example: 'cm'
   * **arrows** (Boolean optional) - whether to include the up and down arrows. Default: true
-
 * \***(2)**
   * **gradients** (Boolean optional) - Set to true if you want to allow creation of gradients. Default: false
-
 * \***(3)**
   * **values** (Array required) - Array of options values you want to have on the combobox
   * **labels** (Array optional) - Array of options labels you want to have on the combobox, if not defined, values are used as labels instead. If defined values and labels array length should be the same
+
+
+* \***(a)** - When option set or equal to true, it will render an Array of options set in unlocks
+* \***(b)** - Conditional unlocking, depending on the value, it will unlock a different Array of options. Example:
+
+~~~javascript
+{
+  label: 'Size',
+  type: Types.Select,
+  id: 'size',
+  props: {
+    labels: ['Full Width', 'Fit Content', 'Max Width (px)', 'Strict (px)'],
+    values: ['full', 'fit', 'max', 'strict']
+  },
+  unlocks: {
+    fit: [
+      {
+        label: 'Horizontal alignment',
+        type: Types.Select,
+        id: 'alignment',
+        props: {
+          labels: ['Left', 'Center', 'Right'],
+          values: ['left', 'center', 'right']
+        }
+      }
+    ],
+    max: [
+      {
+        label: 'Max Width',
+        type: Types.Pixels,
+        id: 'maxWidth'
+      }
+    ]
+  }
+}
+~~~
+  
