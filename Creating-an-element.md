@@ -146,3 +146,67 @@ render () {
 ~~~
 
 Easy :smile: 
+
+#### style.js
+
+In this file you'll define your element's style. A style is nothing more than a reusable set of options, which the end user can create and reuse in other elements of the same type.
+
+Here's an example of a style configuration:
+
+~~~javascript
+import {Types} from '../../../data-types';
+
+export default {
+  type: 'my-element-style',
+  options: [
+    {
+      label: 'Text alignment',
+      type: Types.Select,
+      id: 'alignment',
+      props: {
+        labels: ['Left', 'Center', 'Right'],
+        values: ['left', 'center', 'right']
+      }
+    },
+    {
+      label: 'Font size',
+      type: Types.Pixels,
+      id: 'size'
+    }
+  ],
+  defaults: {
+    alignment: 'left',
+    size: 10
+  },
+  rules: (props) => {
+    return {
+      text: {
+        fontSize: props.size,
+        textAlign: props.alignment
+      }
+    };
+  }
+};
+~~~
+
+So what's going on here. To define a style we have to specify which options we want for it, the defaults for them and finally use those options to generate a jss object. So in this file we have an object with the keys:
+
+* **type** - Identification of the style
+* **options** - An array of options to display, such as with the props schema you can see the full options list here [INSERT OPTION TYPES LINK]
+* **defaults** - For each option you create in options you need to specify a default in this object
+* **rules** - Here you have to define a function which receives the result of the input options you've defined as an argument, and use them to return a valid jss object, as explained in the classes.js it is basically css in a javascript format
+
+Pretty easy right? Now what's missing is applying the generated classes to the element itself, so following the above examples, you'd have:
+
+~~~javascript
+render () {
+  const classMap = this.props.styleClassMap || {};
+  return (
+    <Element htmlTag='div' info={this.props} settings={settings} className={classes.holder}>
+      <div className={cx(classes.text, classMap.text)}>My element</div>
+    </Element>
+  );
+}
+~~~
+
+When you define a style for an element, this element will receive a styleClassMap prop which is a class map for the generated css class, so you just simply access the text style you created in your style jss with this.props.styleClassMap.text :smiley: 
