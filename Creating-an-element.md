@@ -110,7 +110,7 @@ export default [
 ]
 ~~~
 
-You have to export an array of options, here we're including an option to change the background color and an image. You can see a full list of option types here [INSERT OPTION TYPES LINK], it's all explained in more detail there. The most important part for this section is the id key in each option. This is the key where the prop value will come in your element props. In this case in your element you'd receive a this.props.color and this.props.image values.
+You have to export an array of options, here we're including an option to change the background color and an image. You can see a full list of option types [here](https://github.com/relax/relax/wiki/Option-types), it's all explained in more detail there. The most important part for this section is the id key in each option. This is the key where the prop value will come in your element props. In this case in your element you'd receive a this.props.color and this.props.image values.
 
 #### classes.js
 
@@ -192,7 +192,7 @@ export default {
 So what's going on here. To define a style we have to specify which options we want for it, the defaults for them and finally use those options to generate a jss object. So in this file we have an object with the keys:
 
 * **type** - Identification of the style
-* **options** - An array of options to display, such as with the props schema you can see the full options list here [INSERT OPTION TYPES LINK]
+* **options** - An array of options to display, such as with the props schema you can see the full options list [here](https://github.com/relax/relax/wiki/Option-types)
 * **defaults** - For each option you create in options you need to specify a default in this object
 * **rules** - Here you have to define a function which receives the result of the input options you've defined as an argument, and use them to return a valid jss object, as explained in the classes.js it is basically css in a javascript format
 
