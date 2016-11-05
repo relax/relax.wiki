@@ -1,4 +1,4 @@
-A relax element is nothing else than a react component with a special configuration to be compatible with the page builder, it is super easy to create one if you already know React. We've made an easy json api to set an element's settings and style as we'll demonstrate in this page.
+A relax element is nothing else than a react component with a special configuration to be compatible with the page builder, it is super easy to create given you already know React. We've made an easy json api to set an element's settings and style as we'll demonstrate in this page.
 
 Every element follows the following file structure:
 
