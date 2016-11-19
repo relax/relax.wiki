@@ -12,4 +12,4 @@ The page builder works by composition of elements which can have style and setti
 
 You might be wondering, what is the goal we have for Relax and why invest full-time work on something which is open source. First of all we believe in open source, it is in our opinion the fastest way to spread the word and have a community which are willing to help, our dream is to have relax being used in mass scale so this can only be achieved by open source being that we don't have money for the advertise :smile: 
 
-We do have bigger plans for Relax which will pass by making a marketplace where anyone can sell their elements and themes for Relax. In a later phase we'll also provide a Sass where people can buy a server with Relax already installed and setup. Relax cms will though be always free and open source for everyone.
+We do have bigger plans for Relax which will pass by making a marketplace where anyone can sell their elements and themes for Relax. In a later phase we'll also provide a SaaS where people can buy a server with Relax already installed and setup. Relax cms will though be always free and open source for everyone.
